@@ -86,7 +86,7 @@ export default function Profile() {
         <p className="text-sm text-slate-500">
           Penyewa akan datang ke lokasi ini untuk mengambil barang dan menitipkan jaminan.
           Publik hanya melihat <b>area</b> dan perkiraan lokasi. Alamat lengkap dan nomor WA
-          baru terlihat oleh penyewa yang pengajuannya kamu setujui.
+          baru terlihat oleh penyewa setelah pesanannya kamu terima atau dibayar lewat QRIS.
         </p>
         <label className="block text-sm">Nama<input className="input" required value={form.name} onChange={set('name')} /></label>
         <label className="block text-sm">No. WhatsApp<input className="input" placeholder="08xxxxxxxxxx" value={form.phone} onChange={set('phone')} /></label>
@@ -99,8 +99,8 @@ export default function Profile() {
         <div className="space-y-2 border-t pt-4">
           <h2 className="font-semibold">QRIS untuk pembayaran</h2>
           <p className="text-sm text-slate-500">
-            Unggah gambar QRIS milikmu (dari GoPay, OVO, DANA, ShopeePay, atau m-banking). Penyewa akan membayar
-            ke QRIS ini setelah pengajuannya kamu setujui, lalu mengirim bukti transfer.
+            Unggah gambar QRIS milikmu (dari GoPay, OVO, DANA, ShopeePay, atau m-banking). Penyewa yang memilih
+            QRIS langsung membayar ke QRIS ini saat memesan, lalu mengirim bukti transfer.
           </p>
           {(qrisFile || qris) && (
             <img src={qrisFile ? URL.createObjectURL(qrisFile) : photo(qris)} alt="QRIS"
