@@ -1,0 +1,26 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+*.log
+
+# Rahasia (password database, JWT secret) - jangan diunggah
+.env
+
+# File unggahan pengguna (foto barang, QRIS, bukti bayar)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Hasil build & pengaturan lokal Android Studio
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/.gradle/
+frontend/android/.idea/
+frontend/android/local.properties
+frontend/android/capacitor-cordova-android-plugins/build/
+
+# Bukti laporan SIMONPRO (bukan bagian kode)
+docs/bukti/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db

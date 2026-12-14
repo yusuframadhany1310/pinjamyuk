@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const c = require('../controllers/auth.controller');
+const { requireAuth } = require('../middleware/auth');
+const upload = require('../middleware/upload');
+
+router.post('/register', c.register);
+router.post('/login', c.login);
+router.get('/me', requireAuth, c.me);
+router.put('/me', requireAuth, c.updateMe);
+router.post('/me/qris', requireAuth, upload.single('qris'), c.uploadQris);
+
+module.exports = router;
