@@ -1,0 +1,82 @@
+digraph ERD {
+  graph [rankdir=LR, splines=polyline, nodesep=0.6, ranksep=1.1, bgcolor="white", pad=0.3, dpi=200];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=11];
+  edge  [fontname="Liberation Sans", fontsize=10, color="#475569", arrowhead=crow, arrowtail=tee, dir=both];
+
+  users [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#334155">
+   <TR><TD BGCOLOR="#059669" COLSPAN="3"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD ALIGN="LEFT">UK</TD><TD ALIGN="LEFT">email</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">password_hash</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">phone</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">shop_name</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">area</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">address</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">latitude</TD><TD ALIGN="LEFT">decimal</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">longitude</TD><TD ALIGN="LEFT">decimal</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">qris_url</TD><TD ALIGN="LEFT">varchar</TD></TR>
+  </TABLE>>];
+
+  categories [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#334155">
+   <TR><TD BGCOLOR="#059669" COLSPAN="3"><FONT COLOR="white"><B>categories</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">varchar</TD></TR>
+  </TABLE>>];
+
+  items [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#334155">
+   <TR><TD BGCOLOR="#059669" COLSPAN="3"><FONT COLOR="white"><B>items</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">owner_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">category_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">text</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">item_condition</TD><TD ALIGN="LEFT">enum</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">price_per_day</TD><TD ALIGN="LEFT">decimal</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">extra_hour_price</TD><TD ALIGN="LEFT">decimal</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">rules</TD><TD ALIGN="LEFT">text</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">deposit_type</TD><TD ALIGN="LEFT">enum</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">photo_url</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">is_active</TD><TD ALIGN="LEFT">bool</TD></TR>
+  </TABLE>>];
+
+  rentals [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#334155">
+   <TR><TD BGCOLOR="#059669" COLSPAN="3"><FONT COLOR="white"><B>rentals</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">item_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">renter_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">start_date</TD><TD ALIGN="LEFT">date</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">pickup_time</TD><TD ALIGN="LEFT">time</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">end_date</TD><TD ALIGN="LEFT">date</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">return_time</TD><TD ALIGN="LEFT">time</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">total_price</TD><TD ALIGN="LEFT">decimal</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">enum</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">payment_method</TD><TD ALIGN="LEFT">enum</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">payment_status</TD><TD ALIGN="LEFT">enum</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">payment_proof_url</TD><TD ALIGN="LEFT">varchar</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">paid_at</TD><TD ALIGN="LEFT">datetime</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">note</TD><TD ALIGN="LEFT">varchar</TD></TR>
+  </TABLE>>];
+
+  reviews [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#334155">
+   <TR><TD BGCOLOR="#059669" COLSPAN="3"><FONT COLOR="white"><B>reviews</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">rental_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">reviewer_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">reviewee_id</TD><TD ALIGN="LEFT">int</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">rating</TD><TD ALIGN="LEFT">tinyint</TD></TR>
+   <TR><TD></TD><TD ALIGN="LEFT">comment</TD><TD ALIGN="LEFT">text</TD></TR>
+  </TABLE>>];
+
+  users -> items      [label="memiliki  "];
+  categories -> items [label="mengelompokkan"];
+  users -> rentals    [label="menyewa"];
+  items -> rentals    [label="disewa"];
+  rentals -> reviews  [label="dinilai"];
+  users -> reviews    [label="memberi / menerima"];
+}
