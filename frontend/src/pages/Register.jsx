@@ -25,7 +25,8 @@ export default function Register() {
       {error && <p className="rounded bg-red-50 p-2 text-sm text-red-600">{error}</p>}
       <input className="input" placeholder="Nama lengkap" required value={form.name} onChange={set('name')} />
       <input className="input" type="email" placeholder="Email" required value={form.email} onChange={set('email')} />
-      <input className="input" placeholder="No. WhatsApp" value={form.phone} onChange={set('phone')} />
+      <input className="input" type="tel" placeholder="No. WhatsApp (dipakai jika lupa kata sandi)" required
+        value={form.phone} onChange={set('phone')} />
       <input className="input" type="password" placeholder="Password (min. 6 karakter)" required minLength={6}
         value={form.password} onChange={set('password')} />
       <button className="btn w-full" disabled={loading}>{loading ? 'Memproses...' : 'Daftar'}</button>

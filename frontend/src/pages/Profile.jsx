@@ -4,6 +4,7 @@ import MapView from '../components/MapView';
 import { useAuth } from '../context/AuthContext';
 import { compressImage } from '../utils/image';
 import { photo } from '../api/client';
+import ChangePassword from '../components/ChangePassword';
 
 export default function Profile() {
   const { updateUser } = useAuth();
@@ -111,6 +112,8 @@ export default function Profile() {
           {qrisMsg && <p className={`text-sm ${qrisMsg.ok ? 'text-emerald-600' : 'text-red-600'}`}>{qrisMsg.text}</p>}
           <button type="button" className="btn-outline" onClick={saveQris}>{qris ? 'Ganti QRIS' : 'Simpan QRIS'}</button>
         </div>
+
+        <ChangePassword />
       </div>
 
       <div className="card space-y-3">

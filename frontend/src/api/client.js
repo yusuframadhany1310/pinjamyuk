@@ -30,7 +30,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    const isAuthForm = /\/auth\/(login|register)$/.test(err.config?.url || '');
+    const isAuthForm = /\/auth\/(login|register|forgot-password|password)$/.test(err.config?.url || '');
     if (err.response?.status === 401 && !isAuthForm && localStorage.getItem('token')) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
