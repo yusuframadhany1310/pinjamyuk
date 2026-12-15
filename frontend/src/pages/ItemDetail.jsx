@@ -11,7 +11,12 @@ export default function ItemDetail() {
   const navigate = useNavigate();
   const [item, setItem] = useState(null);
   const [booked, setBooked] = useState([]);
-  const [form, setForm] = useState({ start_date: '', pickup_time: '10:00', end_date: '', return_time: '10:00', note: '' });
+  // tanggal awal diisi besok & lusa agar kotak tanggal tidak kosong (di iPhone kotak kosong tampil tanpa teks)
+  const ymd = (offset) => {
+    const d = new Date(Date.now() + offset * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const [form, setForm] = useState({ start_date: ymd(1), pickup_time: '10:00', end_date: ymd(2), return_time: '10:00', note: '' });
   const [agree, setAgree] = useState(false);
   const [msg, setMsg] = useState(null);
   const [sending, setSending] = useState(false);
@@ -156,7 +161,7 @@ export default function ItemDetail() {
           ))}
           <form onSubmit={submit} className="card space-y-3">
             <h2 className="font-semibold">Ajukan Sewa</h2>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 [&>label]:min-w-0">
               <label className="text-sm">Tanggal ambil<input className="input" type="date" required min={today} value={form.start_date} onChange={set('start_date')} /></label>
               <label className="text-sm">Jam ambil<input className="input" type="time" required value={form.pickup_time} onChange={set('pickup_time')} /></label>
               <label className="text-sm">Tanggal kembali<input className="input" type="date" required min={form.start_date || today} value={form.end_date} onChange={set('end_date')} /></label>
