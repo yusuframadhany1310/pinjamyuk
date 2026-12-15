@@ -89,3 +89,57 @@ exports.uploadQris = async (req, res, next) => {
     res.json({ qris_url, message: 'QRIS tersimpan' });
   } catch (err) { next(err); }
 };
+
+// Samakan format nomor: 08xx / +628xx / 628xx -> 628xx
+const normPhone = (p) => {
+  let d = String(p || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  return d;
+};
+
+// PUT /api/auth/password -> ganti kata sandi (wajib login & tahu sandi lama)
+exports.changePassword = async (req, res, next) => {
+  try {
+    const { old_password, new_password } = req.body;
+    if (!old_password || !new_password) {
+      return res.status(400).json({ message: 'Kata sandi lama dan baru wajib diisi' });
+    }
+    if (new_password.length < 6) {
+      return res.status(400).json({ message: 'Kata sandi baru minimal 6 karakter' });
+    }
+    const [rows] = await db.query('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);
+    if (!rows.length || !(await bcrypt.compare(old_password, rows[0].password_hash))) {
+      // 400, bukan 401, supaya pengguna tidak otomatis dikeluarkan dari sesi
+      return res.status(400).json({ message: 'Kata sandi lama salah' });
+    }
+    if (await bcrypt.compare(new_password, rows[0].password_hash)) {
+      return res.status(400).json({ message: 'Kata sandi baru tidak boleh sama dengan yang lama' });
+    }
+    const hash = await bcrypt.hash(new_password, 10);
+    await db.query('UPDATE users SET password_hash = ? WHERE id = ?', [hash, req.user.id]);
+    res.json({ message: 'Kata sandi berhasil diganti' });
+  } catch (err) { next(err); }
+};
+
+// POST /api/auth/forgot-password -> lupa kata sandi
+// Verifikasi: email + nomor WhatsApp yang terdaftar harus cocok, lalu sandi baru disimpan.
+exports.forgotPassword = async (req, res, next) => {
+  try {
+    const { email, phone, new_password } = req.body;
+    if (!email || !phone || !new_password) {
+      return res.status(400).json({ message: 'Email, nomor WhatsApp, dan kata sandi baru wajib diisi' });
+    }
+    if (new_password.length < 6) {
+      return res.status(400).json({ message: 'Kata sandi baru minimal 6 karakter' });
+    }
+    const [rows] = await db.query('SELECT id, phone FROM users WHERE email = ?', [email.trim()]);
+    const user = rows[0];
+    // pesan sama untuk email tidak terdaftar maupun nomor salah, agar tidak membocorkan data akun
+    if (!user || !user.phone || normPhone(user.phone) !== normPhone(phone)) {
+      return res.status(400).json({ message: 'Email dan nomor WhatsApp tidak cocok dengan akun mana pun' });
+    }
+    const hash = await bcrypt.hash(new_password, 10);
+    await db.query('UPDATE users SET password_hash = ? WHERE id = ?', [hash, user.id]);
+    res.json({ message: 'Kata sandi berhasil diatur ulang. Silakan masuk.' });
+  } catch (err) { next(err); }
+};
