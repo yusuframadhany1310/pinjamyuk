@@ -5,7 +5,7 @@ Aplikasi sewa-menyewa barang antar pengguna. Pemilik menyewakan barang yang jara
 jam ambil dan jam kembali, lalu membayar lewat QRIS atau di tempat. Setiap pesanan tercatat dari
 diajukan sampai selesai, dan kedua pihak bisa saling memberi ulasan.
 
-Proyek Akhir mata kuliah Pemrograman Aplikasi Bergerak — Yusuf Aura Ramadhany (24051214168), Universitas Negeri Surabaya.
+Proyek Ujian Akhir Semester (UAS) mata kuliah Pemrograman Aplikasi Bergerak — Yusuf Aura Ramadhany (24051214168), Universitas Negeri Surabaya.
 
 **Stack:** React 18 (Vite) + Tailwind · Node.js/Express REST API · MySQL · JWT · Capacitor (Android)
 — tanpa Supabase/Firebase.
